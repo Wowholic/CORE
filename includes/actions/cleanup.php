@@ -49,11 +49,22 @@ if (carbon_get_theme_option('wowcore_cleanup_wp_defaults')) {
 		// WP version.
 		remove_action('wp_head', 'wp_generator');
 
-		// Emoji detection script.
+		// Emoji detection script (front-end, admin, embeds).
 		remove_action('wp_head', 'print_emoji_detection_script', 7);
+		remove_action('admin_print_scripts', 'print_emoji_detection_script');
+		remove_action('embed_head', 'print_emoji_detection_script');
 
-		// Emoji styles.
+		// Emoji styles (WP 6.4+ enqueues them; print_emoji_styles kept for older versions).
+		remove_action('wp_enqueue_scripts', 'wp_enqueue_emoji_styles');
+		remove_action('admin_enqueue_scripts', 'wp_enqueue_emoji_styles');
+		remove_action('enqueue_embed_scripts', 'wp_enqueue_emoji_styles');
 		remove_action('wp_print_styles', 'print_emoji_styles');
+		remove_action('admin_print_styles', 'print_emoji_styles');
+
+		// Emoji to image conversion in feeds and emails.
+		remove_filter('the_content_feed', 'wp_staticize_emoji');
+		remove_filter('comment_text_rss', 'wp_staticize_emoji');
+		remove_filter('wp_mail', 'wp_staticize_emoji_for_email');
 	}
 
 	// Remove global styles and SVG filters
@@ -62,7 +73,6 @@ if (carbon_get_theme_option('wowcore_cleanup_wp_defaults')) {
 		if (wowcore_is_plugin_active_by_slug('classic-editor')) {
 			remove_action('wp_enqueue_scripts', 'wp_enqueue_global_styles');
 			remove_action('wp_footer', 'wp_enqueue_global_styles', 1);
-			remove_action('wp_body_open', 'wp_global_styles_render_svg_filters');
 
 			global $wp_styles;
 
@@ -103,5 +113,24 @@ if (carbon_get_theme_option('wowcore_cleanup_wp_defaults')) {
 		if (wowcore_is_plugin_active_by_slug('classic-editor')) {
 			wp_dequeue_style('wp-block-library');
 		}
+	}
+
+	// Hide block-only Appearance screens (Design/Patterns, Fonts) when Classic Editor is active
+	if (wowcore_is_plugin_active_by_slug('classic-editor')) {
+		add_action('admin_menu', function () {
+			remove_submenu_page('themes.php', 'site-editor.php');
+			remove_submenu_page('themes.php', 'site-editor.php?p=/pattern');
+			remove_submenu_page('themes.php', 'font-library.php');
+		}, 999);
+
+		// Block direct URL access too
+		add_action('admin_init', function () {
+			global $pagenow;
+
+			if (in_array($pagenow, ['site-editor.php', 'font-library.php'], true)) {
+				wp_safe_redirect(admin_url());
+				exit;
+			}
+		});
 	}
 }
