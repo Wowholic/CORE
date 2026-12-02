@@ -6,7 +6,7 @@ License URI: http://www.gnu.org/licenses/gpl.html
 Tags: utility, productivity, efficiency, custom themes, development
 Requires at least: 5.9
 Tested up to: 7.2
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 Requires PHP: 7.4
 
 CORE makes you faster and more efficient when developing custom WordPress sites.
@@ -76,6 +76,14 @@ You can use the email shortcode in any content field that accepts shortcodes. He
 7. Grid feature & spacingjs working in the frontend
 
 == Changelog ==
+
+= 1.1.5 =
+Release Date: December 2nd, 2026
+
+* Hide Design and Fonts screens when Classic Editor is active
+* Fix emoji cleanup (styles, admin, embeds, feeds and emails)
+* Remove deprecated SVG filters cleanup
+* Tested up to WordPress 7.2
 
 = 1.1.4 =
 Release Date: December 2nd, 2026

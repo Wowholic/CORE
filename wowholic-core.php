@@ -4,7 +4,7 @@
  * Plugin Name: Wowholic CORE
  * Plugin URI: https://github.com/Wowholic/CORE
  * Description: Utility functions and options for common tasks in WordPress.
- * Version: 1.1.4
+ * Version: 1.1.5
  * Requires at least: 5.9
  * Requires PHP: 7.4
  * Author: Wowholic
