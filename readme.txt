@@ -6,7 +6,7 @@ License URI: http://www.gnu.org/licenses/gpl.html
 Tags: utility, productivity, efficiency, custom themes, development
 Requires at least: 5.9
 Tested up to: 6.9
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 Requires PHP: 7.4
 
 CORE makes you faster and more efficient when developing custom WordPress sites.
@@ -76,6 +76,18 @@ You can use the email shortcode in any content field that accepts shortcodes. He
 7. Grid feature & spacingjs working in the frontend
 
 == Changelog ==
+
+= 1.1.4 =
+Release Date: December 2nd, 2026
+
+* Update Carbon Fields to 3.6.11
+* Fix grid crash when columns are 0 or no breakpoints are set
+* Fix [email] shortcode crash when the title contains "%"
+* Fix warning when DISALLOW_FILE_EDIT is already defined
+* Faster Classic Editor check (no plugin file scan on every request)
+* Fix TinyMCE formats merge and attachment redirect edge cases
+* Block direct access to Posts screens when Posts are disabled
+* Require WordPress 5.9 and PHP 7.4
 
 = 1.1.3 =
 Release Date: December 4th, 2025
