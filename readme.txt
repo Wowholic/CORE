@@ -4,10 +4,10 @@ Donate link: https://wowholic.com
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 Tags: utility, productivity, efficiency, custom themes, development
-Requires at least: 5.6
+Requires at least: 5.9
 Tested up to: 6.9
 Stable tag: 1.1.3
-Requires PHP: 7.0
+Requires PHP: 7.4
 
 CORE makes you faster and more efficient when developing custom WordPress sites.
 

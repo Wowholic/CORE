@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Check if a plugin is active passing only the slug
  *
@@ -6,16 +7,19 @@
  *
  * @return bool
  */
-function wowcore_is_plugin_active_by_slug( $plugin_slug ): bool {
-	if ( ! function_exists( 'is_plugin_active' ) ) {
-		include_once( ABSPATH . '/wp-admin/includes/plugin.php' );
+function wowcore_is_plugin_active_by_slug($plugin_slug): bool
+{
+	// Read the active plugin list from options (already in memory) instead of scanning plugin files on disk.
+	$active = (array) get_option('active_plugins', []);
+
+	if (is_multisite()) {
+		$active = array_merge($active, array_keys((array) get_site_option('active_sitewide_plugins', [])));
 	}
 
-	foreach ( get_plugins() as $installed_plugin_slug => $installed_plugin_data ) {
-		if ( is_plugin_active( $installed_plugin_slug ) ) {
-			if ( strpos( $installed_plugin_slug, $plugin_slug ) !== false ) {
-				return true;
-			}
+	foreach ($active as $plugin_file) {
+		// Match the plugin folder exactly, e.g. "classic-editor/classic-editor.php".
+		if (strpos($plugin_file, $plugin_slug . '/') === 0) {
+			return true;
 		}
 	}
 
@@ -27,12 +31,13 @@ function wowcore_is_plugin_active_by_slug( $plugin_slug ): bool {
  *
  * @return string
  */
-function wowcore_get_hosting_max_filesize(): string {
-	$ini_size = ini_get( "upload_max_filesize" );
+function wowcore_get_hosting_max_filesize(): string
+{
+	$ini_size = ini_get("upload_max_filesize");
 
-	if ( ! $ini_size ) {
+	if (! $ini_size) {
 		$ini_size = 'unknown';
-	} elseif ( is_numeric( $ini_size ) ) {
+	} elseif (is_numeric($ini_size)) {
 		$ini_size .= ' bytes';
 	} else {
 		$ini_size .= 'B';
